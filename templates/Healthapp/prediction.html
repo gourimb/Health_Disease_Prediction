@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Disease Prediction</title>
+</head>
+<body bgcolor="#D4E6F1">
+    <center>
+        <h1>Disease Prediction - Select Symptoms</h1>
+        <form method="post">
+            {% csrf_token %}
+            {% for symptom in symptoms %}
+                <label>{{ symptom }}</label>
+                <select name="{{ symptom }}">
+                    <option value="0">Not Present</option>
+                    <option value="1">Present</option>
+                </select>
+                <br><br>
+            {% endfor %}
+            <button type="submit">Predict Disease</button>
+        </form>
+        <br>
+        <a href="/">Go to Home Page</a>
+    </center>
+</body>
+</html>

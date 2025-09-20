@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exploratory Data Analysis Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h2 { color: #2c3e50; }
+        img { max-width: 100%; height: auto; margin: 10px 0; }
+        .section { margin-bottom: 40px; }
+    </style>
+</head>
+<body>
+    <h1>Exploratory Data Analysis Report</h1>
+
+    <div class="section">
+        <h2>Dataset Info</h2>
+        <p><b>Total Rows:</b> {{ total_rows }}</p>
+        <p><b>Total Columns:</b> {{ total_cols }}</p>
+        <p><b>Columns:</b> {{ columns }}</p>
+    </div>
+
+    {% if symptom_freq %}
+    <div class="section">
+        <h2>Top 20 Symptom Frequency</h2>
+        <img src="data:image/png;base64,{{ symptom_freq }}">
+    </div>
+    {% endif %}
+
+    {% if heatmap %}
+    <div class="section">
+        <h2>Correlation Heatmap (10 Random Symptoms)</h2>
+        <img src="data:image/png;base64,{{ heatmap }}">
+    </div>
+    {% endif %}
+
+    {% if symptom_count_plot %}
+    <div class="section">
+        <h2>Distribution of Number of Symptoms per Patient</h2>
+        <img src="data:image/png;base64,{{ symptom_count_plot }}">
+    </div>
+    {% endif %}
+
+
+
+    {% if prognosis_symptom_boxplot %}
+    <div class="section">
+        <h2>Symptom Count Distribution per Prognosis</h2>
+        <img src="data:image/png;base64,{{ prognosis_symptom_boxplot }}">
+    </div>
+    {% endif %}
+</body>
+</html>
